@@ -4,37 +4,139 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="titulo-pagina">Cargando... - Blog Matemático</title>
+    <!-- Fuente moderna de Google Fonts -->
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
+        /* Variables de color fáciles de cambiar */
+        :root {
+            --color-primario: #1a5276;
+            --color-acento: #2980b9;
+            --fondo-tarjeta: rgba(255, 255, 255, 0.96);
+            --texto-principal: #2c3e50;
+            --texto-secundario: #6c7a89;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            max-width: 700px;
-            margin: 20px auto;
-            padding: 10px;
-            color: #222;
+            font-family: 'Inter', Arial, sans-serif;
+            margin: 0;
+            padding: 40px 15px;
+            color: var(--texto-principal);
+            min-height: 100vh;
+
+            background-image: linear-gradient(rgba(15, 32, 39, 0.7), rgba(32, 58, 67, 0.7)), url('image1.jfif');
+            background-repeat: repeat;
+            background-position: center;
+            background-attachment: fixed;
         }
+
+        /* Contenedor tipo tarjeta con animación de entrada */
+        .contenedor-principal {
+            max-width: 750px;
+            margin: 0 auto;
+            background: var(--fondo-tarjeta);
+            padding: 35px 40px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-top: 6px solid var(--color-primario);
+            animation: aparecer 0.6s ease-out forwards;
+        }
+
         header {
-            border-bottom: 2px solid #1a5276;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
+            border-bottom: 2px solid #eaeded;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
         }
+
+        /* Botón volver animado */
         .volver {
-            color: #2980b9;
+            display: inline-block;
+            color: var(--color-acento);
             text-decoration: none;
-            font-weight: bold;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background-color: #ebf5fb;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .volver:hover {
+            background-color: var(--color-acento);
+            color: #ffffff;
+            transform: translateX(-5px); /* Se mueve ligeramente a la izquierda */
+        }
+
+        h1 {
+            color: var(--color-primario);
+            margin: 10px 0 8px 0;
+            font-size: 2rem;
+            line-height: 1.2;
+        }
+
+        #fecha-entrada {
+            color: var(--texto-secundario);
+            font-size: 0.9rem;
+            display: block;
+        }
+
+        /* Estilos para el contenido dinámico del artículo */
+        #contenido-entrada {
+            line-height: 1.75;
+            font-size: 1.05rem;
+            animation: aparecerContenido 0.8s ease-out;
+        }
+
+        #contenido-entrada h2, #contenido-entrada h3 {
+            color: var(--color-primario);
+            margin-top: 25px;
+        }
+
+        #contenido-entrada p {
+            margin-bottom: 16px;
+        }
+
+        /* Definición de las animaciones */
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes aparecerContenido {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Ajuste para celulares */
+        @media (max-width: 600px) {
+            .contenedor-principal {
+                padding: 25px 20px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <a href="index.html" class="volver">← Volver al índice</a>
-        <h1 id="titulo-entrada">Cargando título...</h1>
-        <small id="fecha-entrada"></small>
-    </header>
+    <div class="contenedor-principal">
+        <header>
+            <a href="index.html" class="volver">← Volver al índice</a>
+            <h1 id="titulo-entrada">Cargando título...</h1>
+            <small id="fecha-entrada"></small>
+        </header>
 
-    <main id="contenido-entrada">
-        <p>Cargando contenido...</p>
-    </main>
+        <main id="contenido-entrada">
+            <p>Cargando contenido...</p>
+        </main>
+    </div>
 
     <script src="posts.js"></script>
     <script>
@@ -50,8 +152,12 @@
 
             const script = document.createElement('script');
             script.src = postInfo.archivo;
-            script.onload = () => { contenedor.innerHTML = contenidoEntrada; };
-            script.onerror = () => { contenedor.innerHTML = "<p>Error al cargar el contenido de la entrada.</p>"; };
+            script.onload = () => {
+                contenedor.innerHTML = contenidoEntrada;
+            };
+            script.onerror = () => {
+                contenedor.innerHTML = "<p>Error al cargar el contenido de la entrada.</p>";
+            };
             document.body.appendChild(script);
         } else {
             contenedor.innerHTML = "<p>Entrada no encontrada.</p>";
